@@ -1,0 +1,193 @@
+/* BASE */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    background: radial-gradient(circle at top, #0f0f10 0%, #000000 40%, #000000 100%);
+    background-attachment: fixed;
+
+    color: #f5f5f7;
+    margin: 0;
+    transition: background 0.6s ease;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+    filter: blur(80px);
+    z-index: -1;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 520px;
+    margin: 80px auto;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    transition: all 0.4s ease;
+}
+
+/* TÍTULO */
+h1 {
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* INPUT AREA */
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* INPUT */
+input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #fff;
+    background: rgba(255,255,255,0.08);
+}
+
+/* BOTÃO ADD */
+.add-btn {
+    background: linear-gradient(135deg, #ffffff, #dcdcdc);
+    color: #000;
+    font-weight: 500;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+}
+
+/* LISTA */
+#lista {
+    padding: 0;
+    margin-top: 25px;
+}
+
+/* ITEM */
+li {
+    list-style: none;
+    background: rgba(255,255,255,0.04);
+
+    padding: 14px;
+    border-radius: 14px;
+    margin-top: 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s ease;
+
+    animation: aparecer 0.3s ease;
+}
+
+/* HOVER */
+li:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.08);
+}
+
+/* BOTÕES LISTA */
+.botaoLista {
+    margin-left: 8px;
+    background: transparent;
+    color: #aaa;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.botaoLista:hover {
+    color: #fff;
+    border-color: #fff;
+    transform: scale(1.05);
+}
+
+/* CONCLUÍDA */
+.concluida {
+    text-decoration: line-through;
+    opacity: 0.4;
+}
+
+/* LIMPAR */
+.limpar-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #aaa;
+}
+
+.limpar-btn:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+/* CONTADORES */
+p {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+/* FOOTER */
+#footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* ANIMAÇÃO */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.removendo {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+}
+
+#lista-container {
+    transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
