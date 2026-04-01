@@ -18,6 +18,7 @@ function adicionar () {
     id++
 
     tarefas.push(tarefa)
+    salvarTarefas()
     input.value = ''
 
     criarElementos(tarefa)
@@ -55,12 +56,18 @@ function limparConc() {
     })
 
     atualizarContadores()
+    salvarTarefas()
 }
 
 function criarElementos(tarefa){
     let lista = document.getElementById('lista')
     let li = document.createElement('li')
     li.innerText = tarefa.nome
+
+    if (tarefa.concluida) {
+    li.classList.add('concluida')
+    }
+
     let btn = document.createElement('button')
     btn.innerHTML = tarefa.concluida 
     ? '<i class="fa-solid fa-rotate-left"></i>' 
@@ -85,6 +92,7 @@ function criarElementos(tarefa){
     ? '<i class="fa-solid fa-rotate-left"></i>' 
     : '<i class="fa-solid fa-check"></i>'
         atualizarContadores()
+        salvarTarefas()
         
     }
 
@@ -95,7 +103,9 @@ function criarElementos(tarefa){
         li.remove()
         tarefas = tarefas.filter(t => t.id !== tarefa.id)
         atualizarContadores()
+        salvarTarefas()
     }, 300)
+
 }
     
 }
@@ -109,3 +119,48 @@ input.addEventListener('keydown', function(e){
     }
 })
 
+function salvarTarefas() {
+    localStorage.setItem('tarefas', JSON.stringify(tarefas))
+}
+
+function carregarTarefas() {
+    const dados = localStorage.getItem('tarefas')
+
+    if (dados) {
+        tarefas = JSON.parse(dados)
+
+        tarefas.forEach(tarefa => {
+            criarElementos(tarefa)
+        })
+
+        atualizarContadores()
+
+        id = tarefas.length > 0 
+            ? Math.max(...tarefas.map(t => t.id)) + 1 
+            : 0
+    }
+}
+
+function mostrarTudo() {
+    renderizarLista(tarefas)
+}
+
+function mostrarConc() {
+    renderizarLista(tarefas.filter(t => t.concluida))
+}
+
+function mostrarFalta() {
+    renderizarLista(tarefas.filter(t => !t.concluida))
+}
+
+
+function renderizarLista(listaFiltrada) {
+    let lista = document.getElementById('lista')
+    lista.innerHTML = ''
+
+    listaFiltrada.forEach(tarefa => {
+        criarElementos(tarefa)
+    })
+}
+
+carregarTarefas()

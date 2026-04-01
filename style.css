@@ -191,3 +191,16 @@ p {
 html {
     scroll-behavior: smooth;
 }
+
+.filter-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #aaa;
+}
+
+.filter-btn:hover {
+    border-color: #fff;
+    color: #fff;
+}
